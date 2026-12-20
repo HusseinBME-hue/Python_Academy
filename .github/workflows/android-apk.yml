@@ -11,6 +11,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "python_academy_v1.2.zip"
       - "src/**"
       - "scripts/**"
       - "build.py"
@@ -25,6 +26,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract project source
+        run: unzip -o python_academy_v1.2.zip
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
